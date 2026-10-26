@@ -7,6 +7,7 @@ services:
     cap_add:
       - NET_ADMIN
       - SYS_ADMIN
+      - SYS_RESOURCE
     devices:
       - /dev/net/tun
     environment:
@@ -15,3 +16,4 @@ services:
       - NB_DISABLE_DNS=true
     volumes:
       - ./client:/etc/netbird
+      - ./data:/var/lib/netbird
