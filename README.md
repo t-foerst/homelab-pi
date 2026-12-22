@@ -34,11 +34,13 @@ docker compose up -d
 | https://prometheus.foerst.haus | Prometheus (ohne Anmeldung) |
 | https://uptime.foerst.haus | Uptime Kuma |
 | https://adguard.foerst.haus | AdGuard Home |
+| https://ha.foerst.haus | Home Assistant (eigene VM, nicht auf dem Pi) |
 
 - **DNS:** Jeder Name braucht auf dem Router einen statischen Eintrag auf die IP des Pi.
 - **Zertifikate:** Let's Encrypt über Cloudflare (DNS-01), von außen muss nichts erreichbar sein.
 - **Neuer Dienst:** Container ins Netz `proxy` hängen, Route in `traefik/dynamic/routes.yml` ergänzen, DNS-Eintrag anlegen.
-- Die Oberflächen haben keine eigenen Ports auf dem Pi mehr. AdGuard neu einrichten: für den Assistenten vorübergehend `3000:3000` freigeben und als Port der Oberfläche 80 wählen.
+- **Home Assistant** nimmt Anfragen über Traefik nur an, wenn dort unter *Einstellungen → System → Netzwerk → HTTP-Server* `X-Forwarded-For` vertraut wird und `10.10.10.6` als vertrauenswürdiger Proxy eingetragen ist (vor HA 2026.8: `http:` in der `configuration.yaml`). Direkt bleibt es unter `http://ha.home.arpa:8123` erreichbar.
+- Die Oberflächen auf dem Pi haben keine eigenen Ports auf dem Pi mehr. AdGuard neu einrichten: für den Assistenten vorübergehend `3000:3000` freigeben und als Port der Oberfläche 80 wählen.
 
 ## AidLingo Meet
 

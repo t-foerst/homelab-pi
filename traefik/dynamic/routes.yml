@@ -1,4 +1,4 @@
-# Hostname -> Container (Name und Port im Docker-Netz "proxy"). Änderungen übernimmt Traefik ohne Neustart.
+# Hostname -> Container (Name und Port im Docker-Netz "proxy") oder anderes Gerät (IP). Änderungen übernimmt Traefik ohne Neustart.
 http:
   routers:
     meet:
@@ -21,6 +21,10 @@ http:
       rule: Host(`adguard.foerst.haus`)
       entryPoints: [websecure]
       service: adguard
+    ha:
+      rule: Host(`ha.foerst.haus`)
+      entryPoints: [websecure]
+      service: ha
 
   services:
     meet:
@@ -43,3 +47,7 @@ http:
       loadBalancer:
         servers:
           - url: http://adguardhome:80
+    ha:
+      loadBalancer:
+        servers:
+          - url: http://10.10.50.180:8123   # VM Home Assistant, muss dem Pi als Proxy vertrauen (README)
