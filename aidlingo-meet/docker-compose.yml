@@ -1,11 +1,14 @@
 services:
   aidlingo-meet:
-    image: ghcr.io/t-foerst/aidlingo-meet:release
+    # Testbetrieb: jeder im LAN/VPN kann sich als Trainer anmelden. Für den echten Betrieb: Tag "release"
+    image: ghcr.io/t-foerst/aidlingo-meet:test
     container_name: aidlingo-meet
     restart: unless-stopped
     environment:
       - AIDLINGO_PUBLIC_URL=https://meet.foerst.haus
-      - AIDLINGO_GEMINI_API_KEY=${AIDLINGO_GEMINI_API_KEY:?in .env setzen}
+      # fake = simulierte Übersetzung ohne API-Schlüssel; mit Schlüssel in .env auf gemini stellen
+      - AIDLINGO_AI_PROVIDER=fake
+      - AIDLINGO_GEMINI_API_KEY=${AIDLINGO_GEMINI_API_KEY:-}
     volumes:
       - data:/data   # Meetings (SQLite) und Trainer-Tokens
     networks:
