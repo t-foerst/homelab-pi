@@ -42,7 +42,7 @@ docker compose up -d
 
 ## AidLingo Meet
 
-Läuft derzeit im **Testbetrieb**: Image `test` (jeder im LAN/VPN kann sich als Trainer anmelden) und simulierte Übersetzung ohne API-Schlüssel. Für den echten Betrieb in `aidlingo-meet/docker-compose.yml` den Tag `release` und `AIDLINGO_AI_PROVIDER=gemini` setzen und den Schlüssel in `.env` eintragen.
+Läuft derzeit im **Testbetrieb**: `AIDLINGO_MODE=test` (jeder im LAN/VPN kann sich als Trainer anmelden) und simulierte Übersetzung ohne API-Schlüssel. Für den echten Betrieb in `aidlingo-meet/docker-compose.yml` `AIDLINGO_MODE=release` und `AIDLINGO_AI_PROVIDER=gemini` setzen und den Schlüssel in `.env` eintragen.
 
 Einmalig `docker login ghcr.io` mit einem klassischen GitHub-Token, das nur `read:packages` darf (das Image ist privat). Ein systemd-Timer holt jede Nacht um 04:30 Uhr das neueste Image. Ein Update beendet ein laufendes Meeting.
 
@@ -53,5 +53,5 @@ sudo systemctl enable --now aidlingo-meet-update.timer
 ```
 
 - Sofort aktualisieren: `sudo systemctl start aidlingo-meet-update`
-- Alte Version: in `aidlingo-meet/docker-compose.yml` statt `test` einen Commit-Tag eintragen, z. B. `test-cc0a8ac`
+- Alte Version: in `aidlingo-meet/docker-compose.yml` statt `latest` einen Commit-Tag eintragen, z. B. `f62a1da`
 - Einrichtungslinks der Trainer: `docker exec aidlingo-meet python -m app.tools.setup_links`
