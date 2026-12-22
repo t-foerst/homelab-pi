@@ -1,0 +1,45 @@
+# Hostname -> Container (Name und Port im Docker-Netz "proxy"). Änderungen übernimmt Traefik ohne Neustart.
+http:
+  routers:
+    meet:
+      rule: Host(`meet.foerst.haus`)
+      entryPoints: [websecure]
+      service: meet
+    grafana:
+      rule: Host(`grafana.foerst.haus`)
+      entryPoints: [websecure]
+      service: grafana
+    prometheus:
+      rule: Host(`prometheus.foerst.haus`)
+      entryPoints: [websecure]
+      service: prometheus
+    uptime:
+      rule: Host(`uptime.foerst.haus`)
+      entryPoints: [websecure]
+      service: uptime
+    adguard:
+      rule: Host(`adguard.foerst.haus`)
+      entryPoints: [websecure]
+      service: adguard
+
+  services:
+    meet:
+      loadBalancer:
+        servers:
+          - url: http://aidlingo-meet:8000
+    grafana:
+      loadBalancer:
+        servers:
+          - url: http://grafana:3000
+    prometheus:
+      loadBalancer:
+        servers:
+          - url: http://prometheus:9090
+    uptime:
+      loadBalancer:
+        servers:
+          - url: http://uptime-kuma:3001
+    adguard:
+      loadBalancer:
+        servers:
+          - url: http://adguardhome:80

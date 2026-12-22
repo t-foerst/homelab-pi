@@ -1,0 +1,33 @@
+# Reverse Proxy für alle Weboberflächen auf dem Pi. Legt das Netz "proxy" an, deshalb als Erstes starten.
+services:
+  traefik:
+    image: traefik:v3.8
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN:?in .env setzen}
+    command:
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=cloudflare
+      - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL:?in .env setzen}
+      - --certificatesresolvers.cloudflare.acme.storage=/data/acme.json
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
+      # Am lokalen DNS vorbei, weil der Router *.foerst.haus intern selbst beantwortet
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,9.9.9.9:53
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+    volumes:
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./data:/data
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: proxy

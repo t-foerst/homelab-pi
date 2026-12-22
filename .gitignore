@@ -1,6 +1,7 @@
 .env
 
 # Laufzeit-/State-Daten der Container (enthalten Secrets, hostspezifisch)
+traefik/data/
 adguard/work/
 adguard/conf/
 monitoring/grafana/data/
@@ -8,4 +9,5 @@ monitoring/prometheus/data/
 monitoring/prometheus/secrets/ha_token
 monitoring/prometheus/secrets/pve.yml
 netbird/client/
+netbird/data/
 uptime-kuma/data/
