@@ -1,12 +1,13 @@
 [Unit]
-Description=AidLingo Meet: neuestes Image holen und starten
+Description=AidLingo Meet: neues Image holen und starten
 Wants=network-online.target
 After=network-online.target docker.service
 
 [Service]
 Type=oneshot
 User=thorben
-WorkingDirectory=/home/thorben/homelab-pi/aidlingo-meet
-ExecStart=/usr/bin/docker compose pull --quiet
-ExecStart=/usr/bin/docker compose up -d
-ExecStart=/usr/bin/docker image prune -f
+ExecStart=/home/thorben/homelab-pi/aidlingo-meet/update.sh
+TimeoutStartSec=15min
+# Nur Ausgaben des Skripts ins Journal, nicht jede Minute "Starting/Finished"
+SyslogLevel=notice
+LogLevelMax=notice

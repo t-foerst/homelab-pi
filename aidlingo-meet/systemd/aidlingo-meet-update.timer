@@ -1,8 +1,9 @@
 [Unit]
-Description=AidLingo Meet jede Nacht aktualisieren
+Description=AidLingo Meet jede Minute auf ein neues Image prüfen
 
 [Timer]
-OnCalendar=*-*-* 04:30:00
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
 
 [Install]
 WantedBy=timers.target
