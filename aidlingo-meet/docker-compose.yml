@@ -8,7 +8,7 @@ services:
       - AIDLINGO_MODE=test
       - AIDLINGO_PUBLIC_URL=https://meet.foerst.haus
       # fake = simulierte Übersetzung ohne API-Schlüssel; mit Schlüssel in .env auf gemini stellen
-      - AIDLINGO_AI_PROVIDER=fake
+      - AIDLINGO_AI_PROVIDER=gemini
       - AIDLINGO_GEMINI_API_KEY=${AIDLINGO_GEMINI_API_KEY:-}
     volumes:
       - data:/data   # Meetings (SQLite) und Trainer-Tokens
