@@ -1,6 +1,6 @@
 services:
   aidlingo-meet:
-    image: ghcr.io/t-foerst/aidlingo-meet:latest
+    image: ghcr.io/kaiolefoerst-collab/aidlingo-meet:latest
     container_name: aidlingo-meet
     restart: unless-stopped
     environment:

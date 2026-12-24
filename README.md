@@ -8,7 +8,7 @@ Docker-Compose-Setups für einen Raspberry Pi im Homelab.
 |---|---|---|
 | `traefik/` | Traefik | Reverse Proxy mit HTTPS für alle Weboberflächen |
 | `adguard/` | AdGuard Home | DNS-Server & Werbeblocker |
-| `aidlingo-meet/` | [AidLingo Meet](https://github.com/t-foerst/aidlingo-meet) | Online-Meetings mit Live-Übersetzung |
+| `aidlingo-meet/` | [AidLingo Meet](https://github.com/kaiolefoerst-collab/aidlingo-meet) | Online-Meetings mit Live-Übersetzung |
 | `monitoring/` | Prometheus, Grafana, node-exporter, pve-exporter | Metriken & Dashboards (u.a. Proxmox) |
 | `netbird/` | Netbird | WireGuard-basiertes VPN |
 | `uptime-kuma/` | Uptime Kuma | Verfügbarkeits-Monitoring |
@@ -23,7 +23,7 @@ docker compose up -d
 ```
 
 `traefik/` zuerst starten, es legt das gemeinsame Docker-Netz `proxy` an.
-`traefik/` und `monitoring/` benötigen eine `.env` (siehe jeweils `.env.example`), `aidlingo-meet/` erst mit echter Übersetzung.
+`traefik/`, `monitoring/` und `aidlingo-meet/` benötigen eine `.env` (siehe jeweils `.env.example`).
 
 ## Weboberflächen
 
@@ -44,9 +44,9 @@ docker compose up -d
 
 ## AidLingo Meet
 
-Läuft derzeit im **Testbetrieb**: `AIDLINGO_MODE=test` (jeder im LAN/VPN kann sich als Trainer anmelden) und simulierte Übersetzung ohne API-Schlüssel. Für den echten Betrieb in `aidlingo-meet/docker-compose.yml` `AIDLINGO_MODE=release` und `AIDLINGO_AI_PROVIDER=gemini` setzen und den Schlüssel in `.env` eintragen.
+Läuft derzeit im **Testbetrieb**: `AIDLINGO_MODE=test` (jeder im LAN/VPN kann sich als Trainer anmelden) mit echter Übersetzung über Gemini (`AIDLINGO_AI_PROVIDER=gemini`, Schlüssel in `.env`). Für den echten Betrieb in `aidlingo-meet/docker-compose.yml` `AIDLINGO_MODE=release` setzen. Ohne Schlüssel geht nur die simulierte Übersetzung (`AIDLINGO_AI_PROVIDER=fake`).
 
-Einmalig `docker login ghcr.io` mit einem klassischen GitHub-Token, das nur `read:packages` darf (das Image ist privat). Der Pi ist die Staging-Umgebung: Ein systemd-Timer prüft jede Minute auf ein neues Image (`update.sh`) und startet dann sofort neu, auch während eines Meetings.
+Einmalig `docker login ghcr.io` mit einem klassischen GitHub-Token, das nur `read:packages` darf (das Image `ghcr.io/kaiolefoerst-collab/aidlingo-meet` ist privat). Der Pi ist die Staging-Umgebung: Ein systemd-Timer prüft jede Minute auf ein neues Image (`update.sh`) und startet dann sofort neu, auch während eines Meetings.
 
 ```sh
 sudo cp aidlingo-meet/systemd/aidlingo-meet-update.* /etc/systemd/system/
@@ -56,5 +56,5 @@ sudo systemctl enable --now aidlingo-meet-update.timer
 
 - Letzte Updates ansehen: `journalctl -u aidlingo-meet-update`
 - Anhalten: `sudo systemctl stop aidlingo-meet-update.timer`
-- Alte Version: in `aidlingo-meet/docker-compose.yml` statt `latest` einen Commit-Tag eintragen, z. B. `f62a1da`
+- Alte Version: in `aidlingo-meet/docker-compose.yml` statt `latest` einen Commit-Tag eintragen, z. B. `549807a` (damit pausieren auch die automatischen Updates)
 - Einrichtungslinks der Trainer: `docker exec aidlingo-meet python -m app.tools.setup_links`
